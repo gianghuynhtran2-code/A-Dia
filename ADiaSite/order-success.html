@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đơn hàng đang được đóng gói - A Día</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+          <li><a href="order-history.html">Lịch sử đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container" style="max-width:760px; margin:0 auto; text-align:center;">
+        <div class="content-block" style="padding:32px; border-radius:28px;">
+          <h1 class="section-title" style="margin-bottom:16px;">Đơn hàng của bạn đang được đóng gói và vận chuyển</h1>
+          <p style="color:var(--muted); font-size:1.05rem; line-height:1.8; margin-bottom:24px;">
+            Cảm ơn bạn đã đặt hàng tại A Día. Đơn hàng của bạn đã được xác nhận và đang được chuẩn bị giao đến bạn trong thời gian sớm nhất.
+          </p>
+          <div id="order-info" style="margin-bottom:24px; color:var(--text);"></div>
+          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+            <a class="button" href="order-history.html">Xem lịch sử đơn hàng</a>
+            <a class="button-alt" href="index.html">Tiếp tục mua sắm</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 A Día. Thương hiệu chè người Hoa tin cậy.</p>
+    </div>
+  </footer>
+  <script src="scripts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get('orderId');
+      const infoBox = document.getElementById('order-info');
+      const orders = window.ADia.getUserOrders(window.ADia.getCurrent()?.email || '');
+      const order = orders.find(o => o.id === orderId);
+
+      if(order){
+        infoBox.innerHTML = `
+          <p><strong>Mã đơn hàng:</strong> ${order.id}</p>
+          <p><strong>Trạng thái:</strong> ${order.status}</p>
+          <p><strong>Tổng tiền:</strong> ${order.total.toLocaleString('vi-VN')}đ</p>
+          <p><strong>Địa chỉ:</strong> ${order.address}</p>
+          <p><strong>Phương thức thanh toán:</strong> ${order.payment}</p>
+        `;
+      } else {
+        infoBox.innerHTML = '<p>Không tìm thấy thông tin đơn hàng.</p>';
+      }
+    });
+  </script>
+</body>
+</html>

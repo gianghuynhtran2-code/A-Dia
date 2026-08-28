@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Día - Sản phẩm</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Trending Now</span>
+          <h1>
+            <span class="hero-headline-main">Khám phá chè</span>
+            <span class="hero-brand-inline">A Día</span>
+            <span class="hero-headline-rest">– tinh hoa người Hoa</span>
+          </h1>
+          <p>Shop những sản phẩm chè cao cấp, quà tặng sang trọng và combo dưỡng sức, được chọn lọc kỹ lưỡng cho phong cách uống chè hiện đại.</p>
+          <div class="hero-actions">
+            <a class="button" href="#new-arrivals">Mua sắm ngay</a>
+            <a class="button-alt" href="#best-sellers">Xem bộ sưu tập</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/banner-shop.png" alt="Bộ sưu tập chè A Día" />
+          <div class="hero-tag">Giao hàng nhanh | Đổi trả dễ dàng | Phong cách Á Đông</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Tìm kiếm sản phẩm">
+      <div class="container">
+        <div class="content-block" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <label for="product-search" style="font-weight:700;">Tìm sản phẩm</label>
+          <input id="product-search" type="search" placeholder="Nhập tên hoặc hương vị sản phẩm" style="flex:1 1 260px; min-width:0; padding:14px 16px; border-radius:16px; border:1px solid #e3cec1;" />
+          <button id="search-products" type="button" class="button">Tìm kiếm</button>
+          <button id="clear-product-search" type="button" class="button-alt">Xóa</button>
+          <p id="product-search-status" style="flex-basis:100%; margin:0; color:var(--muted);" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="new-arrivals">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Sản phẩm mới</h2>
+          <p>Những mặt hàng mới cập nhật, được yêu thích bởi khách hàng A Día.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="product-card" data-href="product.html?id=p1">
+                  <img src="assets/products/p1.jpg" alt="Chè Mè Đen" />
+            <div class="product-body">
+              <span class="badge">Mới</span>
+              <h3>Chè Mè Đen</h3>
+              <p>Hương mè bùi, vị mềm mịn, thích hợp dùng hàng ngày.</p>
+              <div class="product-footer">
+                <div class="price">40.000đ</div>
+                <div class="product-actions">
+                  <a class="button" href="product.html?id=p1">Xem chi tiết</a>
+                  <button class="button-alt" data-add-to-cart="p1">Thêm vào giỏ</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-href="product.html?id=p2">
+                  <img src="assets/products/p2.jpg" alt="Hột Gà Trà" />
+            <div class="product-body">
+              <span class="badge">Best seller</span>
+              <h3>Hột Gà Trà</h3>
+              <p>Vị ngọt nhẹ, ấm áp và mượt mà, quà tặng ý nghĩa.</p>
+              <div class="product-footer">
+                <div class="price">45.000đ</div>
+                <div class="product-actions">
+                  <a class="button" href="product.html?id=p2">Xem chi tiết</a>
+                  <button class="button-alt" data-add-to-cart="p2">Thêm vào giỏ</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-href="product.html?id=p3">
+                  <img src="assets/products/p3.jpg" alt="Chè Ô Long" />
+            <div class="product-body">
+              <span class="badge">Hương hoa</span>
+              <h3>Chè Ô Long Thanh Khiết</h3>
+              <p>Thơm ngát hoa cúc, vị hậu ngọt nhẹ, giúp thư thái tinh thần.</p>
+              <div class="product-footer">
+                <div class="price">165.000đ</div>
+                <div class="product-actions">
+                  <a class="button" href="product.html?id=p3">Xem chi tiết</a>
+                  <button class="button-alt" data-add-to-cart="p3">Thêm vào giỏ</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="best-sellers">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Bán chạy nhất</h2>
+          <p>Những sản phẩm được khách hàng A Día tin dùng mỗi ngày.</p>
+        </div>
+        <div class="grid grid-3 best-seller-grid">
+          <article class="card" data-href="product.html?id=p4">
+              <img src="assets/products/p4.jpg" alt="Chè Củ Năng Bột Báng" />
+            <div class="card-body">
+              <h3 class="card-title">Chè Củ Năng Bột Báng</h3>
+              <p class="card-text">Sen bùi, hương chè thanh nhẹ cho buổi chiều thư thái.</p>
+              <div class="price">30.000đ</div>
+              <button class="button-alt" data-add-to-cart="p4">Thêm vào giỏ</button>
+            </div>
+          </article>
+          <article class="card" data-href="product.html?id=p5">
+              <img src="assets/products/p5.jpg" alt="Chè Bạch Quả Hạt Sen" />
+            <div class="card-body">
+              <h3 class="card-title">Chè Bạch Quả Hạt Sen</h3>
+              <p class="card-text">Tinh chất hoa nhài thanh khiết, phù hợp cho tiếp khách và thư giãn.</p>
+              <div class="price">35.000đ</div>
+              <button class="button-alt" data-add-to-cart="p5">Thêm vào giỏ</button>
+            </div>
+          </article>
+          <article class="card" data-href="product.html?id=p9">
+              <img src="assets/products/p9.jpg" alt="Qui Linh Cao" />
+            <div class="card-body">
+              <h3 class="card-title">Qui Linh Cao</h3>
+              <p class="card-text">Hương vị đặc trưng và sang trọng dành cho người thân và đối tác.</p>
+              <div class="price">40.000đ</div>
+              <button class="button-alt" data-add-to-cart="p9">Thêm vào giỏ</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section promo-section">
+      <div class="container grid promo-grid">
+        <article class="promo-card promo-flash">
+          <span class="promo-label">Flash Sale</span>
+          <h3>Giảm tới 70% cho đơn hàng chè chọn lọc</h3>
+          <p>Chỉ còn lại vài sản phẩm. Nhanh tay đặt để nhận ưu đãi đặc biệt.</p>
+          <div class="promo-countdown">02 : 15 : 45 : 30</div>
+          <a class="button" href="#new-arrivals">Mua ngay</a>
+        </article>
+        <article class="promo-card promo-new">
+          <span class="promo-label">New Collection</span>
+          <h3>Summer 2025</h3>
+          <p>Khám phá bộ sưu tập chè mùa hè với thiết kế hiện đại và hương vị sảng khoái.</p>
+          <a class="button-alt" href="#best-sellers">Khám phá</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section feature-section">
+      <div class="container">
+        <div class="grid grid-4 feature-grid">
+          <article class="feature-card">
+            <strong>Premium Quality</strong>
+            <p>Nguyên liệu tuyển chọn, chắt lọc hương vị tinh tế.</p>
+          </article>
+          <article class="feature-card">
+            <strong>Fast Delivery</strong>
+            <p>Giao hàng nhanh và đóng gói cẩn thận.</p>
+          </article>
+          <article class="feature-card">
+            <strong>Secure Checkout</strong>
+            <p>Thanh toán an toàn, bảo mật tuyệt đối.</p>
+          </article>
+          <article class="feature-card">
+            <strong>Customer Satisfaction</strong>
+            <p>Dịch vụ hỗ trợ tận tâm, chính sách đổi trả rõ ràng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 A Día. Tinh hoa chè người Hoa - phong cách hiện đại.</p>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    const productSearchInput = document.getElementById('product-search');
+    const productSearchButton = document.getElementById('search-products');
+    const clearProductSearchButton = document.getElementById('clear-product-search');
+    const productSearchStatus = document.getElementById('product-search-status');
+    const productCards = [...document.querySelectorAll('#new-arrivals .product-card, #best-sellers .card')];
+
+    function searchProducts(){
+      const query = productSearchInput.value.trim().toLocaleLowerCase('vi-VN');
+      let visibleCount = 0;
+      productCards.forEach(card=>{
+        const text = card.textContent.toLocaleLowerCase('vi-VN');
+        const isMatch = !query || text.includes(query);
+        card.style.display = isMatch ? '' : 'none';
+        if(isMatch) visibleCount += 1;
+      });
+      productSearchStatus.textContent = query
+        ? `Tìm thấy ${visibleCount} sản phẩm cho “${productSearchInput.value.trim()}”.`
+        : `${visibleCount} sản phẩm đang được hiển thị.`;
+    }
+
+    productSearchButton.addEventListener('click', searchProducts);
+    productSearchInput.addEventListener('keydown', event=>{
+      if(event.key === 'Enter') searchProducts();
+    });
+    clearProductSearchButton.addEventListener('click', ()=>{
+      productSearchInput.value = '';
+      searchProducts();
+      productSearchInput.focus();
+    });
+    searchProducts();
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đăng ký - A Día</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Tạo tài khoản</h1>
+        <div class="content-block form-card">
+          <form id="register-form">
+            <input id="r-name" placeholder="Tên hiển thị" required />
+            <input id="r-email" type="email" placeholder="Email" required />
+            <input id="r-pass" type="password" placeholder="Mật khẩu" required />
+            <button type="submit">Đăng ký</button>
+            <p id="reg-msg" style="color:var(--muted);margin-top:12px"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">© 2026 A Día</div>
+  </footer>
+  <script src="scripts.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const name=document.getElementById('r-name').value.trim();
+      const email=document.getElementById('r-email').value.trim();
+      const pass=document.getElementById('r-pass').value;
+      const res = window.ADia.registerUser(email,pass,name);
+      const msg = document.getElementById('reg-msg');
+      if(!res.ok){ msg.textContent = res.msg; msg.style.color='crimson'; return; }
+      msg.style.color='green'; msg.textContent='Đăng ký thành công. Chuyển sang trang đăng nhập...';
+      setTimeout(()=> location.href='login.html',1200);
+    });
+  </script>
+</body>
+</html>

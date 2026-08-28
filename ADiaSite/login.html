@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - A Día</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Đăng nhập vào A Día</h1>
+        <p style="text-align:center; max-width:700px; margin:0 auto 30px; color:var(--muted);">Đăng nhập để quản lý đơn hàng, theo dõi lịch sử mua và nhận thông tin ưu đãi sớm nhất.</p>
+        <div class="content-block form-card">
+          <form>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Nhập email của bạn" required />
+            <label for="password">Mật khẩu</label>
+            <input id="password" type="password" placeholder="Nhập mật khẩu" required />
+            <div style="display:flex;gap:12px;align-items:center;margin:20px 0"><input id="remember" type="checkbox" style="width:18px;height:18px;cursor:pointer" /> <label for="remember" style="cursor:pointer">Duy trì đăng nhập</label></div>
+            <button id="login-btn" type="submit">Đăng nhập</button>
+            <p id="login-msg" style="color:var(--muted);margin-top:12px"></p>
+          </form>
+          <p style="margin-top:18px; color:var(--muted);">Chưa có tài khoản? <a href="#" style="color:var(--accent); text-decoration:none;">Đăng ký ngay</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 A Día. Bảo mật thông tin khách hàng là ưu tiên hàng đầu.</p>
+    </div>
+  </footer>
+  <script src="scripts.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const redirectTarget = params.get('redirect') || 'index.html';
+    document.querySelector('.form-card form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const email=document.getElementById('email').value.trim();
+      const pass=document.getElementById('password').value;
+      const remember = document.getElementById('remember').checked;
+      const res = window.ADia.loginUser ? window.ADia.loginUser(email,pass,remember) : null;
+      const msg = document.getElementById('login-msg');
+      if(!res){ msg.textContent='Lỗi nội bộ'; msg.style.color='crimson'; return; }
+      if(!res.ok){ msg.textContent=res.msg; msg.style.color='crimson'; return; }
+      msg.textContent='Đăng nhập thành công...'; msg.style.color='green';
+      setTimeout(()=> location.href=redirectTarget,800);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Danh sách sản phẩm - Preview</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .preview-container{max-width:1180px;margin:40px auto;padding:0 20px}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .product-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    .product-media{height:160px;overflow:hidden}
+    .product-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .product-body{padding:14px}
+    .product-title{font-weight:800;color:var(--accent-dark);margin:0 0 6px}
+    .product-desc{margin:0 0 12px;color:var(--muted);font-size:0.95rem}
+    .product-meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .price{font-weight:800;color:var(--accent)}
+    .btn-buy{background:var(--accent);color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día"></div>
+      <nav class="nav-list">
+        <a href="index.html">Trang chủ</a>
+        <a href="shop.html" class="active">Sản phẩm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="preview-container">
+    <h2 class="section-title">Bộ sưu tập sản phẩm (preview)</h2>
+    <div class="products-grid">
+      <article class="product-card">
+        <div class="product-media"><img src="assets/products/p1.jpg" alt="Chè Mè Đen"></div>
+        <div class="product-body">
+          <h3 class="product-title">Chè Mè Đen</h3>
+          <p class="product-desc">Giàu dinh dưỡng, vị đậm và thơm – phù hợp bữa sáng và ăn nhẹ.</p>
+          <div class="product-meta">
+            <div class="price">40.000₫</div>
+            <a class="btn-buy" href="#">Mua</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-media"><img src="assets/products/p2.jpg" alt="Chè Hạt Sen"></div>
+        <div class="product-body">
+          <h3 class="product-title">Chè Hạt Sen Truyền Thống</h3>
+          <p class="product-desc">Hạt sen mềm, nước dùng thanh, thích hợp làm quà biếu.</p>
+          <div class="product-meta">
+            <div class="price">130.000₫</div>
+            <a class="btn-buy" href="#">Mua</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-media"><img src="assets/products/p3.jpg" alt="Chè Trứng"></div>
+        <div class="product-body">
+          <h3 class="product-title">Chè Trứng Thập Cẩm</h3>
+          <p class="product-desc">Hương vị đậm đà, kết hợp trứng muối và táo đỏ.</p>
+          <div class="product-meta">
+            <div class="price">140.000₫</div>
+            <a class="btn-buy" href="#">Mua</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-media"><img src="assets/products/p4.jpg" alt="Chè Mè Đen"></div>
+        <div class="product-body">
+          <h3 class="product-title">Chè Mè Đen</h3>
+          <p class="product-desc">Sản phẩm thanh đạm, giàu dinh dưỡng, phục hồi năng lượng.</p>
+          <div class="product-meta">
+            <div class="price">40.000₫</div>
+            <a class="btn-buy" href="#">Mua</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-media"><img src="assets/products/p5.jpg" alt="Chè Thạch Đen"></div>
+        <div class="product-body">
+          <h3 class="product-title">Chè Thạch Đen Mát Lạnh</h3>
+          <p class="product-desc">Thạch mát, topping phong phú — thích hợp mùa hè.</p>
+          <div class="product-meta">
+            <div class="price">95.000₫</div>
+            <a class="btn-buy" href="#">Mua</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-media"><img src="assets/products/p6.jpg" alt="Qui Linh Cao"></div>
+        <div class="product-body">
+          <h3 class="product-title">Qui Linh Cao</h3>
+          <p class="product-desc">Hương vị đặc trưng, phù hợp thưởng thức bất cứ lúc nào.</p>
+          <div class="product-meta">
+            <div class="price">40.000₫</div>
+            <a class="btn-buy" href="#">Mua</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content container">© A Día</div>
+  </footer>
+</body>
+</html>

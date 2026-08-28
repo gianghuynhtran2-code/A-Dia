@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thanh toán - A Día</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Thanh toán</h1>
+        <div class="grid" style="grid-template-columns:1fr 360px; gap:24px;">
+          <div>
+            <div class="content-block">
+              <h3>Thông tin khách hàng</h3>
+              <input id="c-name" placeholder="Tên" />
+              <input id="c-address" placeholder="Địa chỉ" />
+              <input id="c-phone" placeholder="Số điện thoại" />
+            </div>
+            <div style="margin-top:16px" class="content-block">
+              <h3>Phương thức thanh toán</h3>
+              <select id="pay-method"><option>Chuyển khoản</option><option>Thanh toán khi nhận hàng</option></select>
+            </div>
+          </div>
+          <aside>
+            <div class="content-block">
+              <h3>Đơn hàng</h3>
+              <div id="order-summary"></div>
+              <div style="margin-top:12px"><input id="promo" placeholder="Mã khuyến mãi" /> <button type="button" id="apply-promo" class="button-small">Áp dụng</button></div>
+              <div style="margin-top:12px;text-align:right"><button type="button" id="place-order" class="button">Thanh toán</button></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-content">© 2026 A Día</div></footer>
+  <script src="products.js"></script>
+  <script src="scripts.js"></script>
+  <script>
+    const productData = window.ADiaProducts;
+    const productLookup = productData.getProductById;
+    const priceFormatter = productData.formatPrice;
+
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const promoInput = document.getElementById('promo');
+      const applyPromoBtn = document.getElementById('apply-promo');
+      const placeOrderBtn = document.getElementById('place-order');
+      const orderSummary = document.getElementById('order-summary');
+      const currentUser = window.ADia.getCurrent();
+      let discount = 0;
+
+      function renderSummary(){
+        const cart = window.ADia.loadCart();
+        if(!orderSummary) return;
+        if(cart.length===0){
+          orderSummary.innerHTML = '<p style="color:var(--muted)">Giỏ hàng trống.</p>';
+          if(placeOrderBtn) placeOrderBtn.disabled = true;
+          return;
+        }
+
+        let total = 0;
+        const rows = cart.map(it=>{
+          const p = productLookup(it.id);
+          if(!p) return '';
+          const line = p.price * it.qty;
+          total += line;
+          return `<div style="display:flex;justify-content:space-between; gap:12px; margin-bottom:8px;"><div>${p.name} x${it.qty}</div><div>${priceFormatter(line)}</div></div>`;
+        }).join('');
+
+        const discounted = Math.round(total * (1 - discount));
+        orderSummary.innerHTML = rows + `
+          <div style="margin-top:8px;border-top:1px dashed #eee;padding-top:8px">
+            <div style="display:flex;justify-content:space-between; gap:12px;"><span>Tạm tính</span><span>${priceFormatter(total)}</span></div>
+            <div style="display:flex;justify-content:space-between; gap:12px; margin-top:8px;"><strong>Tổng</strong><strong id="order-total">${priceFormatter(discount > 0 ? discounted : total)}</strong></div>
+          </div>`;
+        if(placeOrderBtn) placeOrderBtn.disabled = false;
+      }
+
+      function applyPromo(){
+        const code = promoInput ? promoInput.value.trim() : '';
+        if(code.toUpperCase() === 'ADIA10'){
+          discount = 0.1;
+          alert('Áp dụng mã ADIA10: giảm 10%');
+        } else {
+          discount = 0;
+          alert('Mã không hợp lệ');
+        }
+        renderSummary();
+      }
+
+      if(!currentUser){
+        const redirect = encodeURIComponent('checkout.html');
+        window.location.href = 'login.html?redirect=' + redirect;
+        return;
+      }
+
+      if(applyPromoBtn) applyPromoBtn.addEventListener('click', applyPromo);
+      if(placeOrderBtn){
+        placeOrderBtn.addEventListener('click', ()=>{
+          const cart = window.ADia.loadCart();
+          const name = document.getElementById('c-name')?.value.trim();
+          const address = document.getElementById('c-address')?.value.trim();
+          const phone = document.getElementById('c-phone')?.value.trim();
+          const payment = document.getElementById('pay-method')?.value || 'Thanh toán khi nhận hàng';
+
+          if(cart.length === 0){
+            alert('Giỏ hàng đang trống.');
+            return;
+          }
+          if(!name || !address || !phone){
+            alert('Vui lòng điền đầy đủ thông tin giao hàng.');
+            return;
+          }
+
+          const items = cart.map(it=>{
+            const p = productLookup(it.id);
+            return { id: it.id, qty: it.qty, price: p ? p.price : 0 };
+          });
+          const total = items.reduce((sum,item)=>sum + item.price * item.qty, 0);
+          const amount = Math.round(total * (1 - discount));
+          const order = {
+            id: 'ADIA' + Date.now().toString().slice(-6) + Math.floor(Math.random()*90 + 10),
+            user: currentUser.email,
+            name,
+            address,
+            phone,
+            payment,
+            items,
+            total: amount,
+            status: 'Đang xử lý',
+            created: Date.now()
+          };
+
+          window.ADia.addOrder(order);
+          window.ADia.clearCart();
+          window.location.href='order-success.html?orderId=' + encodeURIComponent(order.id);
+        });
+      }
+
+      renderSummary();
+    });
+  </script>
+</body>
+</html>

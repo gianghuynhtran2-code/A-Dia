@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch sử đơn hàng - A Día</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+          <li><a href="order-history.html">Lịch sử đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Lịch sử đơn hàng</h1>
+        <p style="text-align:center; max-width:760px; margin:0 auto 40px; color:var(--muted);">Xem lại các đơn hàng đã đặt trước đó, trạng thái và chi tiết sản phẩm.</p>
+        <div id="orders-list" class="content-block" style="max-width:900px; margin:0 auto;"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 A Día. Thương hiệu chè người Hoa tin cậy.</p>
+    </div>
+  </footer>
+  <script src="products.js"></script>
+  <script src="scripts.js"></script>
+  <script>
+    const productLookup = window.ADiaProducts.getProductById;
+    const priceFormatter = window.ADiaProducts.formatPrice;
+
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const ordersList = document.getElementById('orders-list');
+      const currentUser = window.ADia.getCurrent();
+
+      if(!currentUser){
+        ordersList.innerHTML = `
+          <div style="text-align:center; padding:40px 20px; color:var(--muted);">
+            <p>Bạn cần đăng nhập để xem lịch sử đơn hàng.</p>
+            <a class="button" href="login.html?redirect=order-history.html">Đăng nhập</a>
+          </div>`;
+        return;
+      }
+
+      const orders = window.ADia.getUserOrders(currentUser.email);
+      if(orders.length === 0){
+        ordersList.innerHTML = `
+          <div style="text-align:center; padding:40px 20px; color:var(--muted);">
+            <p>Bạn chưa có đơn hàng nào.</p>
+            <a class="button" href="shop.html">Mua sắm ngay</a>
+          </div>`;
+        return;
+      }
+
+      ordersList.innerHTML = orders.map(order => {
+        const items = order.items.map(item => {
+          const product = productLookup(item.id);
+          const unitPrice = Number(item.price) > 0 ? Number(item.price) : (product ? product.price : 0);
+          return `<li>${product ? product.name : item.id} x${item.qty} - ${priceFormatter(unitPrice * item.qty)}</li>`;
+        }).join('');
+        const total = Number(order.total) > 0
+          ? Number(order.total)
+          : order.items.reduce((sum, item) => {
+              const product = productLookup(item.id);
+              const unitPrice = Number(item.price) > 0 ? Number(item.price) : (product ? product.price : 0);
+              return sum + unitPrice * item.qty;
+            }, 0);
+
+        return `
+          <div class="order-card" style="margin-bottom:28px; padding:24px; border-radius:24px; background:var(--surface); box-shadow:var(--shadow);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center; margin-bottom:16px;">
+              <div>
+                <strong>Đơn hàng ${order.id}</strong>
+                <div style="color:var(--muted); margin-top:8px;">Ngày: ${new Date(order.created).toLocaleString('vi-VN')}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:700; color:var(--accent);">${order.status}</div>
+                <div style="margin-top:8px;">Tổng: <strong>${priceFormatter(total)}</strong></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:24px; flex-wrap:wrap; margin-bottom:16px;">
+              <div><strong>Khách hàng:</strong> ${order.name}</div>
+              <div><strong>Điện thoại:</strong> ${order.phone}</div>
+              <div><strong>Thanh toán:</strong> ${order.payment}</div>
+            </div>
+            <div>
+              <strong>Sản phẩm:</strong>
+              <ul style="margin:10px 0 0 18px; color:var(--text); line-height:1.8;">
+                ${items}
+              </ul>
+            </div>
+          </div>`;
+      }).join('');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Giỏ hàng - A Día</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+  <main>
+    <section class="cart-hero">
+      <div class="container">
+        <div class="cart-hero-inner">
+          <div>
+            <h1>Giỏ hàng</h1>
+            <p class="hero-copy">Xem lại giỏ hàng, cập nhật số lượng và kiểm tra đơn hàng trước khi thanh toán.</p>
+          </div>
+          <nav class="breadcrumb">
+            <a href="index.html">Trang chủ</a>
+            <span>/</span>
+            <span>Giỏ hàng</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cart-section">
+      <div class="container cart-grid">
+        <div class="cart-panel">
+          <div class="cart-card">
+            <div class="cart-card-header">
+              <div>
+                <h2>Giỏ hàng</h2>
+                <p id="cart-count-text" class="muted-text"></p>
+              </div>
+            </div>
+            <div id="cart-area"></div>
+          </div>
+        </div>
+
+        <aside class="summary-panel">
+          <div class="summary-card">
+            <h2>Tóm tắt đơn hàng</h2>
+            <div id="order-summary"></div>
+          </div>
+          <div class="feature-grid small-grid">
+            <article class="feature-card">
+              <strong>Miễn phí vận chuyển</strong>
+              <p>Miễn phí đơn hàng trên 50đ</p>
+            </article>
+            <article class="feature-card">
+              <strong>Thanh toán linh hoạt</strong>
+              <p>Nhiều hình thức thanh toán an toàn</p>
+            </article>
+            <article class="feature-card">
+              <strong>Hỗ trợ 24/7</strong>
+              <p>Hỗ trợ trực tuyến mọi lúc</p>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-content">© 2026 A Día</div></footer>
+  <script src="products.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
+      const area = document.getElementById('cart-area');
+      const summary = document.getElementById('order-summary');
+      const countText = document.getElementById('cart-count-text');
+      if(cart.length===0){
+        area.innerHTML = '<div class="empty-card"><p style="color:var(--muted)">Giỏ hàng trống.</p></div>';
+        summary.innerHTML = '<p style="color:var(--muted)">Không có sản phẩm nào để hiển thị.</p>';
+        countText.textContent = '';
+        return;
+      }
+      let total = 0;
+      let itemCount = 0;
+      const rows = cart.map(it=>{
+        const p = getProductById(it.id);
+        if(!p) return '';
+        const line = p.price * it.qty;
+        itemCount += it.qty;
+        total += line;
+        return `<tr>
+          <td class="product-cell">
+            <img src="${p.img}" alt="${p.name}" />
+            <div>
+              <strong>${p.name}</strong>
+              <p class="muted-text">${p.desc}</p>
+            </div>
+          </td>
+          <td>${formatPrice(p.price)}</td>
+          <td>
+            <div class="qty-control">
+              <button type="button" data-decrease="${p.id}">-</button>
+              <input type="number" min="1" value="${it.qty}" data-cart-qty="${p.id}" />
+              <button type="button" data-increase="${p.id}">+</button>
+            </div>
+          </td>
+          <td>${formatPrice(line)}</td>
+          <td><button data-remove="${p.id}" class="button-small">×</button></td>
+        </tr>`;
+      }).filter(Boolean).join('');
+
+      area.innerHTML = `
+        <div class="cart-table-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr><th>Sản phẩm</th><th>Giá</th><th>Số lượng</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="cart-actions">
+          <div class="coupon-box">
+            <input id="coupon-code" type="text" placeholder="Mã khuyến mãi" />
+            <button id="apply-coupon" class="button-alt">Áp dụng mã</button>
+          </div>
+          <button id="clear-cart" class="button-alt">Xóa giỏ hàng</button>
+        </div>
+      `;
+
+      summary.innerHTML = `
+        <div class="summary-row"><span>Số lượng</span><span>${itemCount}</span></div>
+        <div class="summary-row"><span>Tạm tính</span><span>${formatPrice(total)}</span></div>
+        <div class="summary-row"><span>Phí vận chuyển</span><span>Miễn phí</span></div>
+        <div class="summary-row total-row"><span>Tổng cộng</span><span>${formatPrice(total)}</span></div>
+        <a class="button" href="checkout.html">Tiến hành thanh toán</a>
+      `;
+      countText.textContent = `${itemCount} sản phẩm trong giỏ`;
+
+      document.querySelectorAll('[data-remove]').forEach(b=> b.addEventListener('click', ()=>{ window.ADia.removeFromCart(b.getAttribute('data-remove')); render(); }));
+      document.querySelectorAll('[data-cart-qty]').forEach(inp=> inp.addEventListener('change', ()=>{ const q = Number(inp.value) || 1; window.ADia.updateCartQty(inp.getAttribute('data-cart-qty'), q); render(); }));
+      document.querySelectorAll('[data-increase]').forEach(b=> b.addEventListener('click', ()=>{ const id = b.getAttribute('data-increase'); const cart = window.ADia.loadCart(); const item = cart.find(i=>i.id===id); if(item){ window.ADia.updateCartQty(id, item.qty + 1); render(); }}));
+      document.querySelectorAll('[data-decrease]').forEach(b=> b.addEventListener('click', ()=>{ const id = b.getAttribute('data-decrease'); const cart = window.ADia.loadCart(); const item = cart.find(i=>i.id===id); if(item && item.qty > 1){ window.ADia.updateCartQty(id, item.qty - 1); render(); }}));
+      document.getElementById('clear-cart').addEventListener('click', ()=>{ window.ADia.clearCart(); render(); });
+      document.getElementById('apply-coupon').addEventListener('click', ()=>{ alert('Coupon demo: chức năng tạm thời chưa có.'); });
+    }
+    render();
+  </script>
+</body>
+</html>

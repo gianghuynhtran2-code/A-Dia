@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo dõi đơn hàng - A Día</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Theo dõi đơn hàng</h1>
+        <p style="text-align:center; max-width:760px; margin:0 auto 40px; color:var(--muted);">Nhập mã đơn hàng để xem trạng thái và chi tiết vận chuyển.</p>
+        <div class="content-block" style="max-width:600px; margin:0 auto;">
+          <label for="track-code" style="display:block; margin-bottom:10px; font-weight:700;">Mã đơn hàng</label>
+          <input id="track-code" type="text" placeholder="VD: ADIA123456" style="width:100%; padding:14px 16px; border-radius:16px; border:1px solid #e3cec1; margin-bottom:18px;" />
+          <button id="track-btn" class="button" style="width:100%;">Tra cứu đơn hàng</button>
+          <div id="track-result" style="margin-top:24px; color:var(--muted);"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 A Día. Thương hiệu chè người Hoa tin cậy.</p>
+    </div>
+  </footer>
+  <script src="products.js"></script>
+  <script src="scripts.js"></script>
+  <script>
+    const trackInput = document.getElementById('track-code');
+    const trackButton = document.getElementById('track-btn');
+    const trackResult = document.getElementById('track-result');
+    const productLookup = window.ADiaProducts.getProductById;
+    const priceFormatter = window.ADiaProducts.formatPrice;
+
+    function renderOrder(order){
+      const items = order.items.map(item=>{
+        const product = productLookup(item.id);
+        const unitPrice = Number(item.price) > 0 ? Number(item.price) : (product ? product.price : 0);
+        return `<li>${escapeHtml(product ? product.name : item.id)} x${item.qty} - ${priceFormatter(unitPrice * item.qty)}</li>`;
+      }).join('');
+      const total = Number(order.total) > 0 ? Number(order.total) : order.items.reduce((sum, item)=>{
+        const product = productLookup(item.id);
+        const unitPrice = Number(item.price) > 0 ? Number(item.price) : (product ? product.price : 0);
+        return sum + unitPrice * item.qty;
+      }, 0);
+
+      trackResult.style.color = 'var(--text)';
+      trackResult.innerHTML = `
+        <div style="border-top:1px solid #ead9cf; padding-top:20px;">
+          <h3 style="margin:0 0 14px;">Đơn hàng ${escapeHtml(order.id)}</h3>
+          <p><strong>Trạng thái:</strong> ${escapeHtml(order.status || 'Đang xử lý')}</p>
+          <p><strong>Tổng tiền:</strong> ${priceFormatter(total)}</p>
+          <p><strong>Người nhận:</strong> ${escapeHtml(order.name || '')}</p>
+          <p><strong>Địa chỉ:</strong> ${escapeHtml(order.address || '')}</p>
+          <p><strong>Ngày đặt:</strong> ${new Date(order.created).toLocaleString('vi-VN')}</p>
+          <strong>Sản phẩm:</strong>
+          <ul style="margin:10px 0 0 18px; line-height:1.8;">${items}</ul>
+        </div>`;
+    }
+
+    function trackOrder(){
+      const code = trackInput.value.trim().toUpperCase();
+      const result = document.getElementById('track-result');
+      if(!code){
+        result.style.color = 'crimson';
+        result.textContent = 'Vui lòng nhập mã đơn hàng.';
+        return;
+      }
+      const order = window.ADia.loadOrders().find(item => String(item.id).toUpperCase() === code);
+      if(!order){
+        result.style.color = 'crimson';
+        result.textContent = 'Không tìm thấy đơn hàng với mã này.';
+        return;
+      }
+      renderOrder(order);
+    }
+
+    trackButton.addEventListener('click', trackOrder);
+    trackInput.addEventListener('keydown', event=>{
+      if(event.key === 'Enter') trackOrder();
+    });
+  </script>
+</body>
+</html>

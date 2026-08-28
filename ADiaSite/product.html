@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chi tiết sản phẩm - A Día</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <div class="site-logo"><img src="assets/Ảnh/Logo.png" alt="A Día" /></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Sản phẩm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về A Día</a></li>
+          <li><a href="track-order.html">Theo dõi đơn hàng</a></li>
+        </ul>
+      </nav>
+      <div id="nav-user-area" class="nav-right"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <nav style="margin-bottom:32px; color:var(--muted); font-size:0.95rem;">
+          <a href="index.html" style="color:var(--muted); text-decoration:none;">Trang chủ</a> / 
+          <a href="shop.html" style="color:var(--muted); text-decoration:none;">Sản phẩm</a> / 
+          <span id="p-breadcrumb">Chi tiết sản phẩm</span>
+        </nav>
+
+        <!-- Main Product Section -->
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap:60px; align-items:start;">
+          
+          <!-- Product Gallery -->
+          <div>
+            <div style="margin-bottom:16px; overflow:hidden; border-radius:20px; background:var(--surface); height:500px;">
+              <img id="p-main-img" src="" alt="" style="width:100%; height:100%; object-fit:cover;"/>
+            </div>
+            <div id="p-thumbnails" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px;">
+              <!-- Thumbnails will be added by JS -->
+            </div>
+          </div>
+
+          <!-- Product Info -->
+          <div>
+            <span id="p-category" class="badge" style="background:var(--surface); color:var(--accent); margin-bottom:12px;">Mới</span>
+            
+            <h1 id="p-name" style="font-size:2rem; margin:8px 0 16px; color:var(--accent-dark);"></h1>
+            
+            <!-- Rating -->
+            <div style="display:flex; align-items:center; gap:12px; margin:16px 0;">
+              <span id="p-rating" style="color:var(--accent);">★★★★★</span>
+              <span style="color:var(--muted);"><span id="p-review-count">0</span> đánh giá</span>
+            </div>
+
+            <!-- Price -->
+            <div style="margin:20px 0;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span id="p-price" class="price" style="font-size:1.8rem; color:var(--accent);"></span>
+                <span id="p-old-price" style="text-decoration:line-through; color:var(--muted); font-size:1.1rem;"></span>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p id="p-desc" style="color:var(--muted); line-height:1.8; margin:20px 0; font-size:1.05rem;"></p>
+
+            <!-- Quantity Selector -->
+            <div style="display:flex; align-items:center; gap:16px; margin:28px 0;">
+              <div style="display:flex; align-items:center; border:1px solid var(--border); border-radius:10px; width:fit-content;">
+                <button id="qty-minus" style="width:44px; height:44px; border:none; background:none; cursor:pointer; font-size:1.2rem;">−</button>
+                <input id="quantity" type="number" value="1" min="1" style="width:50px; text-align:center; border:none; background:none; font-size:1rem; font-weight:600;"/>
+                <button id="qty-plus" style="width:44px; height:44px; border:none; background:none; cursor:pointer; font-size:1.2rem;">+</button>
+              </div>
+              <button id="add-cart" class="button" style="flex:1; padding:14px 24px;">Thêm vào giỏ</button>
+              <button id="buy-now" class="button-alt" style="padding:14px 24px;">Mua ngay</button>
+              <button id="wishlist-btn" style="width:44px; height:44px; border:1px solid var(--border); border-radius:10px; background:none; cursor:pointer; font-size:1.2rem;">♡</button>
+            </div>
+
+            <!-- Product Meta Info -->
+            <div style="background:var(--surface); padding:20px; border-radius:16px; margin:28px 0;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                <div>
+                  <span style="color:var(--muted); font-size:0.9rem; display:block;">SKU</span>
+                  <p id="p-sku" style="margin:4px 0; font-weight:600;"></p>
+                </div>
+                <div>
+                  <span style="color:var(--muted); font-size:0.9rem; display:block;">Danh mục</span>
+                  <p id="p-category-name" style="margin:4px 0; font-weight:600;">Chè</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tags & Share -->
+            <div style="border-top:1px solid var(--border); padding-top:20px; margin-top:20px;">
+              <div style="margin-bottom:16px;">
+                <span style="color:var(--muted); font-size:0.9rem;">Tags:</span>
+                <div id="p-tags" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
+              </div>
+              <div>
+                <span style="color:var(--muted); font-size:0.9rem; display:block; margin-bottom:8px;">Chia sẻ:</span>
+                <div style="display:flex; gap:12px;">
+                  <a href="#" style="width:36px; height:36px; background:var(--surface); border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none;">f</a>
+                  <a href="#" style="width:36px; height:36px; background:var(--surface); border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none;">𝕏</a>
+                  <a href="#" style="width:36px; height:36px; background:var(--surface); border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none;">📌</a>
+                  <a href="#" style="width:36px; height:36px; background:var(--surface); border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none;">✉️</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs Section -->
+        <div style="margin-top:80px; border-top:1px solid var(--border); padding-top:40px;">
+          <div style="display:flex; gap:32px; margin-bottom:32px; border-bottom:2px solid var(--border);">
+            <button class="tab-btn active" data-tab="description" style="padding:12px 0; border:none; background:none; font-size:1rem; font-weight:600; color:var(--accent); cursor:pointer; border-bottom:3px solid var(--accent); margin-bottom:-2px;">Mô tả</button>
+            <button class="tab-btn" data-tab="additional" style="padding:12px 0; border:none; background:none; font-size:1rem; font-weight:600; color:var(--muted); cursor:pointer;">Thông tin thêm</button>
+            <button class="tab-btn" data-tab="reviews" style="padding:12px 0; border:none; background:none; font-size:1rem; font-weight:600; color:var(--muted); cursor:pointer;">Đánh giá</button>
+          </div>
+
+          <!-- Description Tab -->
+          <div id="description" class="tab-content" style="display:block;">
+            <p id="p-full-desc" style="line-height:1.9; color:var(--muted); margin-bottom:20px;"></p>
+            <ul style="list-style:none; padding:0; margin:20px 0;">
+              <li style="padding:8px 0; color:var(--muted);">✓ Thành phần tự nhiên</li>
+              <li style="padding:8px 0; color:var(--muted);">✓ Không chứa hóa chất độc hại</li>
+              <li style="padding:8px 0; color:var(--muted);">✓ Phù hợp với mọi loại hương vị</li>
+              <li style="padding:8px 0; color:var(--muted);">✓ Đóng gói cẩn thận</li>
+            </ul>
+          </div>
+
+          <!-- Additional Info Tab -->
+          <div id="additional" class="tab-content" style="display:none;">
+            <table style="width:100%; border-collapse:collapse;">
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:12px 0; color:var(--muted); font-weight:600; width:30%;">Nguyên liệu</td>
+                <td style="padding:12px 0; color:var(--muted);">Lá chè, hương vị tự nhiên</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:12px 0; color:var(--muted); font-weight:600;">Hạn sử dụng</td>
+                <td style="padding:12px 0; color:var(--muted);">24 tháng từ ngày sản xuất</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:12px 0; color:var(--muted); font-weight:600;">Bảo quản</td>
+                <td style="padding:12px 0; color:var(--muted);">Nơi khô, tránh ánh sáng trực tiếp</td>
+              </tr>
+              <tr>
+                <td style="padding:12px 0; color:var(--muted); font-weight:600;">Xuất xứ</td>
+                <td style="padding:12px 0; color:var(--muted);">Trung Quốc</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Reviews Tab -->
+          <div id="reviews" class="tab-content" style="display:none;">
+            <div id="reviews-list"></div>
+          </div>
+        </div>
+
+        <!-- Related Products -->
+        <section style="margin-top:80px;">
+          <div style="text-align:center; margin-bottom:40px;">
+            <h2 class="section-title">Sản phẩm liên quan</h2>
+            <p style="color:var(--muted);">Khám phá thêm những sản phẩm tương tự</p>
+          </div>
+          <div id="related" class="grid grid-3" style="margin-top:28px;"></div>
+        </section>
+
+        <!-- Support Info -->
+        <section style="margin-top:80px; background:var(--surface); padding:40px; border-radius:20px;">
+          <div class="grid grid-3" style="gap:40px;">
+            <div style="text-align:center;">
+              <div style="font-size:2rem; margin-bottom:12px;">🚚</div>
+              <h3 style="font-weight:600; margin-bottom:8px;">Giao hàng miễn phí</h3>
+              <p style="color:var(--muted);">Miễn phí giao hàng cho đơn từ 500.000đ</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:2rem; margin-bottom:12px;">💳</div>
+              <h3 style="font-weight:600; margin-bottom:8px;">Thanh toán linh hoạt</h3>
+              <p style="color:var(--muted);">Nhiều hình thức thanh toán an toàn</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:2rem; margin-bottom:12px;">☎️</div>
+              <h3 style="font-weight:600; margin-bottom:8px;">Hỗ trợ 24/7</h3>
+              <p style="color:var(--muted);">Đội ngũ hỗ trợ sẵn sàng giúp bạn</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">© 2026 A Día</div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="scripts.js"></script>
+  <script>
+    function renderProductDetail() {
+      const productData = window.ADiaProducts || {};
+      const getProductById = productData.getProductById || (() => null);
+      const formatPrice = productData.formatPrice || ((v) => `${v}đ`);
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'p1';
+      const p = getProductById(id);
+
+      const main = document.querySelector('main');
+      if (!main) return;
+
+      if (!p) {
+        main.innerHTML = '<section class="section"><div class="container"><p style="text-align:center; color:var(--muted); padding:60px 0;">Sản phẩm không tồn tại.</p></div></section>';
+        return;
+      }
+
+      const breadcrumb = document.getElementById('p-breadcrumb');
+      const mainImg = document.getElementById('p-main-img');
+      const nameEl = document.getElementById('p-name');
+      const priceEl = document.getElementById('p-price');
+      const descEl = document.getElementById('p-desc');
+      const fullDescEl = document.getElementById('p-full-desc');
+      const skuEl = document.getElementById('p-sku');
+      const reviewCountEl = document.getElementById('p-review-count');
+      const addCartBtn = document.getElementById('add-cart');
+      const qtyMinus = document.getElementById('qty-minus');
+      const qtyPlus = document.getElementById('qty-plus');
+      const qtyInput = document.getElementById('quantity');
+      const tagsEl = document.getElementById('p-tags');
+      const reviewsList = document.getElementById('reviews-list');
+      const relatedEl = document.getElementById('related');
+
+      if (breadcrumb) breadcrumb.textContent = p.name;
+      if (mainImg) {
+        mainImg.src = p.img;
+        mainImg.alt = p.name;
+      }
+      if (nameEl) nameEl.textContent = p.name;
+      if (priceEl) priceEl.textContent = formatPrice(p.price);
+      if (descEl) descEl.textContent = p.desc;
+      if (fullDescEl) fullDescEl.textContent = p.detail || p.desc;
+      if (skuEl) skuEl.textContent = p.id.toUpperCase();
+      if (reviewCountEl) reviewCountEl.textContent = String((p.reviews || []).length);
+      if (addCartBtn) {
+        addCartBtn.setAttribute('data-add-to-cart', p.id);
+        addCartBtn.addEventListener('click', () => {
+          const quantity = Number(qtyInput ? qtyInput.value : 1) || 1;
+          if (window.ADia && typeof window.ADia.addToCart === 'function') {
+            window.ADia.addToCart(p.id, quantity);
+          } else if (typeof addToCart === 'function') {
+            addToCart(p.id, quantity);
+          }
+          addCartBtn.textContent = 'Đã thêm';
+          setTimeout(() => {
+            addCartBtn.textContent = 'Thêm vào giỏ';
+          }, 900);
+        });
+      }
+
+      if (qtyMinus && qtyInput) {
+        qtyMinus.addEventListener('click', () => {
+          const next = Number(qtyInput.value || 1);
+          qtyInput.value = Math.max(1, next - 1);
+        });
+      }
+      if (qtyPlus && qtyInput) {
+        qtyPlus.addEventListener('click', () => {
+          const next = Number(qtyInput.value || 1);
+          qtyInput.value = next + 1;
+        });
+      }
+
+      const tags = ['Chè', 'Truyền thống', 'Thiên nhiên'];
+      if (tagsEl) {
+        tagsEl.innerHTML = tags.map(tag => `<span style="background:var(--surface); padding:6px 12px; border-radius:20px; color:var(--muted); font-size:0.9rem;">${tag}</span>`).join('');
+      }
+
+      if (reviewsList) {
+        const reviews = p.reviews || [];
+        if (reviews.length === 0) {
+          reviewsList.innerHTML = '<p style="color:var(--muted)">Chưa có đánh giá.</p>';
+        } else {
+          reviewsList.innerHTML = reviews.map(r => `
+            <div class="content-block" style="margin-bottom:20px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="color:var(--accent-dark);">${r.user}</strong>
+                <span style="color:var(--accent);">${'★'.repeat(r.rating)}</span>
+              </div>
+              <p style="color:var(--muted); margin-top:8px;">${r.text}</p>
+            </div>
+          `).join('');
+        }
+      }
+
+      if (relatedEl) {
+        relatedEl.innerHTML = '';
+        (p.related || []).forEach(rid => {
+          const rp = getProductById(rid);
+          if (!rp) return;
+          const card = document.createElement('article');
+          card.className = 'product-card';
+          card.innerHTML = `
+            <img src="${rp.img}" alt="${rp.name}" style="width:100%; height:240px; object-fit:cover; border-radius:16px;">
+            <div class="product-body">
+              <h3 style="margin:12px 0 8px;">${rp.name}</h3>
+              <div class="price" style="margin:8px 0;">${formatPrice(rp.price)}</div>
+              <a class="button" href="product.html?id=${rp.id}" style="display:block; text-align:center; margin-top:12px;">Xem chi tiết</a>
+            </div>
+          `;
+          relatedEl.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const tabName = this.getAttribute('data-tab');
+          document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.style.color = 'var(--muted)';
+            b.style.borderBottom = 'none';
+            b.style.marginBottom = '0';
+          });
+          const target = document.getElementById(tabName);
+          if (target) target.style.display = 'block';
+
+          this.style.color = 'var(--accent)';
+          this.style.borderBottom = '3px solid var(--accent)';
+          this.style.marginBottom = '-2px';
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderProductDetail);
+    } else {
+      renderProductDetail();
+    }
+  </script>
+</body>
+</html>

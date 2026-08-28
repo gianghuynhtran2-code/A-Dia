@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mockup Nhãn - A Día</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{background:#f6f2ea;font-family:'Noto Sans',system-ui,Arial;margin:20px}
+    .labels-wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+    .label-card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.06);display:flex;flex-direction:column;gap:12px}
+    .label-sample{border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,0.06);display:flex}
+    .label-image{flex:1 1 55%;min-height:220px;background:#eee}
+    .label-image img{width:100%;height:100%;object-fit:cover;display:block}
+    .label-front{flex:1 1 45%;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+    .brand{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--accent-dark);font-weight:700}
+    .product-name{font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:6px 0;color:var(--accent-dark)}
+    .tagline{color:var(--muted);font-size:13px;margin-bottom:8px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .qr{width:64px;height:64px;border-radius:6px;background:linear-gradient(45deg,#eee,#ddd);display:flex;align-items:center;justify-content:center;color:#999;font-size:11px}
+    /* product specific skins */
+    .skin-p1 .label-front{background:var(--bg);}
+    .skin-p1 .badge{background:#D4AF37;color:#fff}
+
+    .skin-p2 .label-front{background:#efe4d3}
+    .skin-p2 .badge{background:#41756a;color:#fff}
+
+    .skin-p3 .label-front{background:#fffdf8}
+    .skin-p3 .badge{background:#ce2029;color:#fff}
+
+    .skin-p4 .label-front{background:#1f1f1f;color:#fff}
+    .skin-p4 .badge{background:#f4c8a0;color:#1f1f1f}
+
+    .skin-p5 .label-front{background:#263b37;color:#fff}
+    .skin-p5 .badge{background:#f4c8a0;color:#263b37}
+
+    .skin-p6 .label-front{background:#263b37;color:#fff}
+    .skin-p6 .badge{background:#d4af37;color:#263b37}
+
+    .label-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .weight{font-weight:700;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div style="max-width:1180px;margin:8px auto 18px;display:flex;justify-content:space-between;align-items:center">
+    <h1 style="margin:0;font-family:'Playfair Display',Georgia,serif">Mockup Nhãn/ Bao bì — A Día</h1>
+    <a href="products-preview.html" style="text-decoration:none;padding:8px 12px;background:var(--accent);color:#fff;border-radius:8px">Xem sản phẩm</a>
+  </div>
+
+  <div class="labels-wrap">
+    <div class="label-card skin-p4">
+      <div class="label-sample">
+        <div class="label-image"><img src="assets/products/p1.jpg" alt="p1"></div>
+        <div class="label-front">
+          <div>
+            <div class="brand">A Día</div>
+            <div class="product-name">Chè Mè Đen</div>
+            <div class="tagline">Giàu dinh dưỡng, phù hợp bữa sáng và ăn nhẹ.</div>
+          </div>
+          <div class="label-footer">
+            <div class="badge">CAO CẤP</div>
+            <div class="meta-row"><div class="weight">110g</div><div class="qr">QR</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label-card skin-p2">
+      <div class="label-sample">
+        <div class="label-image"><img src="assets/products/p2.jpg" alt="p2"></div>
+        <div class="label-front">
+          <div>
+            <div class="brand">A Día</div>
+            <div class="product-name">Chè Hạt Sen Truyền Thống</div>
+            <div class="tagline">Thanh đạm, đậm chất truyền thống — cho bữa trà gia đình.</div>
+          </div>
+          <div class="label-footer">
+            <div class="badge">TRUYỀN THỐNG</div>
+            <div class="meta-row"><div class="weight">150g</div><div class="qr">QR</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label-card skin-p3">
+      <div class="label-sample">
+        <div class="label-image"><img src="assets/products/p3.jpg" alt="p3"></div>
+        <div class="label-front">
+          <div>
+            <div class="brand">A Día</div>
+            <div class="product-name">Chè Trứng Thập Cẩm</div>
+            <div class="tagline">Hương vị đặc sắc, đậm đà và ấm áp.</div>
+          </div>
+          <div class="label-footer">
+            <div class="badge">ĐẶC SẮC</div>
+            <div class="meta-row"><div class="weight">120g</div><div class="qr">QR</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label-card skin-p4">
+      <div class="label-sample">
+        <div class="label-image"><img src="assets/products/p4.jpg" alt="p4"></div>
+        <div class="label-front">
+          <div>
+            <div class="brand">A Día</div>
+            <div class="product-name">Chè Mè Đen</div>
+            <div class="tagline">Giàu dinh dưỡng, phù hợp bữa sáng và ăn nhẹ.</div>
+          </div>
+          <div class="label-footer">
+            <div class="badge">CAO CẤP</div>
+            <div class="meta-row"><div class="weight">110g</div><div class="qr">QR</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label-card skin-p5">
+      <div class="label-sample">
+        <div class="label-image"><img src="assets/products/p5.jpg" alt="p5"></div>
+        <div class="label-front">
+          <div>
+            <div class="brand">A Día</div>
+            <div class="product-name">Chè Thạch Đen Mát Lạnh</div>
+            <div class="tagline">Mát lạnh, topping phong phú — mùa hè hoàn hảo.</div>
+          </div>
+          <div class="label-footer">
+            <div class="badge">TƯƠI MÁT</div>
+            <div class="meta-row"><div class="weight">300ml</div><div class="qr">QR</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label-card skin-p6">
+      <div class="label-sample">
+        <div class="label-image"><img src="assets/products/p6.jpg" alt="p6"></div>
+        <div class="label-front">
+          <div>
+            <div class="brand">A Día</div>
+            <div class="product-name">Qui Linh Cao</div>
+            <div class="tagline">Hương vị đặc trưng và sang trọng.</div>
+          </div>
+          <div class="label-footer">
+            <div class="badge">QUÀ TẶNG</div>
+            <div class="meta-row"><div class="weight">6 x sample</div><div class="qr">QR</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
